@@ -1,12 +1,21 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import ServiceItem from "../components/ServiceItem.astro";
 import { SITE } from "../data/site";
-import { PROJECTS } from "../data/projects";
 import { SERVICES } from "../data/services";
+
+const workEntries = await getCollection("work");
+// 최신 날짜순 정렬
+const PROJECTS = workEntries
+  .sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0))
+  .map((entry) => ({
+    slug: entry.slug,
+    ...entry.data,
+  }));
 ---
 
 <BaseLayout>
