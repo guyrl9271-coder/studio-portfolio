@@ -101,36 +101,48 @@ const galleryImages = [
 </BaseLayout>
 
 <script>
-  document.querySelectorAll("[data-slider]").forEach((slider) => {
-    const track = slider.querySelector("[data-track]") as HTMLElement | null;
-    const prevBtn = slider.querySelector("[data-prev]");
-    const nextBtn = slider.querySelector("[data-next]");
-    const dots = Array.from(slider.querySelectorAll("[data-dot]"));
-    if (!track) return;
+  function initSliders() {
+    document.querySelectorAll("[data-slider]").forEach((slider) => {
+      // 이미 초기화된 슬라이더에 이벤트가 중복으로 붙는 것 방지
+      if (slider.hasAttribute("data-slider-ready")) return;
+      slider.setAttribute("data-slider-ready", "true");
 
-    const updateDots = () => {
-      const index = Math.round(track.scrollLeft / track.clientWidth);
-      dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
-    };
+      const track = slider.querySelector("[data-track]") as HTMLElement | null;
+      const prevBtn = slider.querySelector("[data-prev]");
+      const nextBtn = slider.querySelector("[data-next]");
+      const dots = Array.from(slider.querySelectorAll("[data-dot]"));
+      if (!track) return;
 
-    prevBtn?.addEventListener("click", () => {
-      track.scrollBy({ left: -track.clientWidth, behavior: "smooth" });
-    });
+      const updateDots = () => {
+        if (track.clientWidth === 0) return;
+        const index = Math.round(track.scrollLeft / track.clientWidth);
+        dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+      };
 
-    nextBtn?.addEventListener("click", () => {
-      track.scrollBy({ left: track.clientWidth, behavior: "smooth" });
-    });
+      prevBtn?.addEventListener("click", () => {
+        track.scrollBy({ left: -track.clientWidth, behavior: "smooth" });
+      });
 
-    dots.forEach((dot, i) => {
-      dot.addEventListener("click", () => {
-        track.scrollTo({ left: track.clientWidth * i, behavior: "smooth" });
+      nextBtn?.addEventListener("click", () => {
+        track.scrollBy({ left: track.clientWidth, behavior: "smooth" });
+      });
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener("click", () => {
+          track.scrollTo({ left: track.clientWidth * i, behavior: "smooth" });
+        });
+      });
+
+      track.addEventListener("scroll", () => {
+        requestAnimationFrame(updateDots);
       });
     });
+  }
 
-    track.addEventListener("scroll", () => {
-      requestAnimationFrame(updateDots);
-    });
-  });
+  // 최초 로드 + Astro 페이지 전환(View Transitions) 시마다 실행
+  document.addEventListener("astro:page-load", initSliders);
+  // 일반 로드 환경 안전장치
+  initSliders();
 </script>
 
 <style>
