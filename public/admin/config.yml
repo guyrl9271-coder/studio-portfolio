@@ -1,3 +1,5 @@
+# 수정시 Netlify에서 publish deploy를 해야함
+
 backend:
   name: github
   repo: guyrl9271-coder/studio-portfolio
