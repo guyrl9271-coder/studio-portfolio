@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout title="문의 완료">
+  <Header />
+  <main style="max-width: 640px; margin: 120px auto; padding: 0 24px; text-align: center;">
+    <h1 style="font-size: 2rem; font-weight: 700; margin-bottom: 16px;">문의가 접수되었습니다</h1>
+    <p style="color: #555; line-height: 1.6; margin-bottom: 32px;">
+      남겨주신 내용을 확인한 뒤, 빠른 시일 내에 회신드리겠습니다.
+    </p>
+    <a
+      href="/studio-portfolio/"
+      style="display: inline-block; padding: 12px 24px; background: #111; color: #fff; text-decoration: none; border-radius: 6px;"
+    >
+      홈으로 돌아가기
+    </a>
+  </main>
+  <Footer />
+</BaseLayout>
