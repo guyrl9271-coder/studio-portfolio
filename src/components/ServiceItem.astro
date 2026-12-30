@@ -1,0 +1,47 @@
+---
+import type { Service } from "../data/services";
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+---
+
+<div class="service-row">
+  <span class="mono service-num">{service.number}</span>
+  <h3 class="service-title">{service.title}</h3>
+  <p class="service-desc">{service.description}</p>
+</div>
+
+<style>
+  .service-row {
+    display: grid;
+    grid-template-columns: 72px 1.2fr 1.5fr;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding-block: clamp(1.5rem, 3vw, 2.25rem);
+    border-bottom: 1px solid var(--border);
+  }
+  .service-row:first-child {
+    border-top: 1px solid var(--border);
+  }
+  .service-num {
+    color: var(--accent);
+  }
+  .service-title {
+    font-size: clamp(1.35rem, 2.5vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .service-desc {
+    color: var(--text-sub);
+    font-size: 1rem;
+  }
+  @media (max-width: 768px) {
+    .service-row {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+  }
+</style>

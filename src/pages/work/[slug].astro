@@ -1,0 +1,138 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import { PROJECTS } from "../../data/projects";
+
+export function getStaticPaths() {
+  return PROJECTS.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const imageSrc = project.image ? `${base}${project.image}` : null;
+---
+
+<BaseLayout title={`${project.title} — Work`} description={project.summary}>
+  <Header />
+
+  <main class="container detail-page">
+    <a href={`${base}/#work`} class="back-link mono">← Back to Work</a>
+
+    <div class="detail-header">
+      <div class="detail-meta mono">
+        <span>{project.category}</span>
+        <span>{project.year}</span>
+        <span>{project.nature}</span>
+      </div>
+      <h1 class="detail-title">{project.title}</h1>
+      <p class="detail-summary">{project.summary}</p>
+    </div>
+
+    <div class="detail-media">
+      {imageSrc ? (
+        <img src={imageSrc} alt={project.imageAlt} />
+      ) : (
+        <div class="placeholder-large">
+          <span class="mono">SAMPLE IMAGE PLACEHOLDER ({project.nature})</span>
+        </div>
+      )}
+    </div>
+
+    <div class="detail-body">
+      <div class="deliverables">
+        <span class="mono label">Deliverables</span>
+        <ul>
+          {project.deliverables.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="description">
+        <p>{project.description}</p>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .detail-page {
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+  }
+  .back-link {
+    display: inline-block;
+    color: var(--text-sub);
+    margin-bottom: 2.5rem;
+  }
+  .back-link:hover {
+    color: var(--accent);
+  }
+  .detail-meta {
+    display: flex;
+    gap: 1.5rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .detail-title {
+    font-size: clamp(2.25rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+  .detail-summary {
+    font-size: 1.2rem;
+    color: var(--text-sub);
+    max-width: 720px;
+    margin-bottom: 3rem;
+  }
+  .detail-media {
+    border: 1px solid var(--border);
+    background-color: var(--bg-sub);
+    margin-bottom: 3rem;
+  }
+  .detail-media img {
+    width: 100%;
+    height: auto;
+  }
+  .placeholder-large {
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-sub);
+  }
+  .detail-body {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .label {
+    color: var(--text-sub);
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .deliverables ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .description p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-sub);
+  }
+  @media (max-width: 768px) {
+    .detail-body {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

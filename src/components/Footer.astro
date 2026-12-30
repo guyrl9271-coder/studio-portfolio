@@ -1,0 +1,41 @@
+---
+import { SITE } from "../data/site";
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <span class="wordmark">{SITE.englishName}</span>
+      <span class="mono muted">© {SITE.copyrightYear} {SITE.englishName}. All rights reserved.</span>
+    </div>
+    <div class="footer-right mono muted">
+      <span>{SITE.location}</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding-block: 2.5rem;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  .wordmark {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .muted {
+    color: var(--text-sub);
+  }
+</style>
