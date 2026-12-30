@@ -2,7 +2,8 @@ backend:
   name: github
   repo: guyrl9271-coder/studio-portfolio
   branch: main
-
+  site_domain: studio-portfolio-hdgr.netlify.app
+  
 locale: 'ko'
 
 # 업로드된 이미지가 저장될 폴더와 사이트에서 불러올 경로
