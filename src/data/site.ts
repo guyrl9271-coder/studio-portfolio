@@ -20,9 +20,9 @@ export const SITE = {
   ],
 
   // 연락처 (실제 주소로 수정)
-  email: "hello@example.com",
-  formEndpoint: "https://formsubmit.co/hello@example.com",
-  instagramUrl: "https://instagram.com/",
+  email: "guylab9271@gmail.com",
+  formEndpoint: "https://formsubmit.co/guylab9271@gmail.com",
+  // instagramUrl: "https://instagram.com/",
   location: "수원 · 서울",
 
   copyrightYear: new Date().getFullYear(),
