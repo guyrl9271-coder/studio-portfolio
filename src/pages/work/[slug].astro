@@ -16,11 +16,20 @@ const { entry } = Astro.props;
 const { Content } = await entry.render();
 const project = entry.data;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const imageSrc = project.image
-  ? project.image.startsWith(base) || project.image.startsWith("http")
-    ? project.image
-    : `${base}${project.image}`
-  : null;
+const resolvePath = (p?: string) => {
+  if (!p) return null;
+  return p.startsWith(base) || p.startsWith("http") ? p : `${base}${p}`;
+};
+
+// 대표 이미지 + 추가 갤러리 이미지를 하나의 배열로 합침
+const galleryImages = [
+  ...(project.image
+    ? [{ src: resolvePath(project.image)!, alt: project.imageAlt || project.title }]
+    : []),
+  ...(project.images || [])
+    .map((img) => ({ src: resolvePath(img.src), alt: img.alt || project.title }))
+    .filter((img): img is { src: string; alt: string } => Boolean(img.src)),
+];
 ---
 <BaseLayout title={`${project.title} — Work`} description={project.summary}>
   <Header />
@@ -39,8 +48,33 @@ const imageSrc = project.image
     </div>
 
     <div class="detail-media">
-      {imageSrc ? (
-        <img src={imageSrc} alt={project.imageAlt} />
+      {galleryImages.length > 0 ? (
+        <div class="slider-wrapper" data-slider>
+          <div class="slider-track" data-track>
+            {galleryImages.map((img, i) => (
+              <div class="slider-slide">
+                <img src={img.src} alt={img.alt} loading={i === 0 ? "eager" : "lazy"} />
+              </div>
+            ))}
+          </div>
+
+          {galleryImages.length > 1 && (
+            <>
+              <button class="slider-btn prev" type="button" aria-label="이전 이미지" data-prev>‹</button>
+              <button class="slider-btn next" type="button" aria-label="다음 이미지" data-next>›</button>
+              <div class="slider-dots" data-dots>
+                {galleryImages.map((_, i) => (
+                  <button
+                    class={`slider-dot ${i === 0 ? "active" : ""}`}
+                    type="button"
+                    aria-label={`${i + 1}번 이미지 보기`}
+                    data-dot={i}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+        </div>
       ) : (
         <div class="placeholder-large">
           <span class="mono">SAMPLE IMAGE PLACEHOLDER ({project.nature})</span>
@@ -57,14 +91,47 @@ const imageSrc = project.image
           ))}
         </ul>
       </div>
-      <div class="description">
-        <p>{project.description}</p>
+    <div class="description">
+        <Content />
       </div>
     </div>
   </main>
 
   <Footer />
 </BaseLayout>
+
+<script>
+  document.querySelectorAll("[data-slider]").forEach((slider) => {
+    const track = slider.querySelector("[data-track]") as HTMLElement | null;
+    const prevBtn = slider.querySelector("[data-prev]");
+    const nextBtn = slider.querySelector("[data-next]");
+    const dots = Array.from(slider.querySelectorAll("[data-dot]"));
+    if (!track) return;
+
+    const updateDots = () => {
+      const index = Math.round(track.scrollLeft / track.clientWidth);
+      dots.forEach((dot, i) => dot.classList.toggle("active", i === index));
+    };
+
+    prevBtn?.addEventListener("click", () => {
+      track.scrollBy({ left: -track.clientWidth, behavior: "smooth" });
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      track.scrollBy({ left: track.clientWidth, behavior: "smooth" });
+    });
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => {
+        track.scrollTo({ left: track.clientWidth * i, behavior: "smooth" });
+      });
+    });
+
+    track.addEventListener("scroll", () => {
+      requestAnimationFrame(updateDots);
+    });
+  });
+</script>
 
 <style>
   .detail-page {
@@ -140,5 +207,83 @@ const imageSrc = project.image
     .detail-body {
       grid-template-columns: 1fr;
     }
+  }
+  .slider-wrapper {
+    position: relative;
+    overflow: hidden;
+  }
+  .slider-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .slider-track::-webkit-scrollbar {
+    display: none;
+  }
+  .slider-slide {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slider-slide img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    background: rgba(255, 255, 255, 0.85);
+    color: #111;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+  }
+  .slider-btn:hover {
+    background: #fff;
+  }
+  .slider-btn.prev {
+    left: 16px;
+  }
+  .slider-btn.next {
+    right: 16px;
+  }
+  .slider-dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    padding: 6px 10px;
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 999px;
+  }
+  .slider-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    padding: 0;
+  }
+  .slider-dot.active {
+    background: #fff;
+    transform: scale(1.2);
   }
 </style>

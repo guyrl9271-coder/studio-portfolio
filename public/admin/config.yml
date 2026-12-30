@@ -25,6 +25,12 @@ collections:
       - { label: "작업 성격", name: "nature", widget: "select", options: ["외주 작업", "개인 작업", "콘셉트"], default: "외주 작업" }
       - { label: "대표 이미지", name: "image", widget: "image", required: false }
       - { label: "이미지 설명 (대체 텍스트)", name: "imageAlt", widget: "string", default: "작업물 대표 이미지" }
+      - { label: "상세 갤러리 이미지 (여러 장)", name: "images", widget: "list", required: false }
+        label_singular: "이미지"
+        summary: "{{fields.alt}}"
+        fields:
+          - { label: "이미지", name: "src", widget: "image" }
+          - { label: "대체텍스트 (alt)", name: "alt", widget: "string", required: false }
       - { label: "한 줄 요약", name: "summary", widget: "string" }
       - { label: "제공 항목 (예: 로고, 컬러 가이드)", name: "deliverables", widget: "list", default: ["디자인"] }
       - { label: "상세 설명", name: "body", widget: "markdown" }

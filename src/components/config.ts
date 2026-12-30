@@ -7,7 +7,12 @@ const workCollection = defineCollection({
         category: z.string(),
         year: z.string(),
         nature: z.string(),
-        image: z.string().optional(),
+        images: z.array(
+            z.object({
+                src: z.string(),
+                alt: z.string().optional(),
+            })
+        ).optional(),
         imageAlt: z.string().default("작업물 이미지"),
         summary: z.string(),
         deliverables: z.array(z.string()).default([]),
