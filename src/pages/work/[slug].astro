@@ -82,7 +82,11 @@ const galleryImages = [
       )}
     </div>
 
+    
+    <!-- 작업물 정보 -->
     <div class="detail-body">
+
+      <!-- 제작 구성 -->
       <div class="deliverables">
         <span class="mono label">Deliverables</span>
         <ul>
@@ -91,20 +95,32 @@ const galleryImages = [
           ))}
         </ul>
       </div>
-          <!-- 맞춤 제작 문의 -->
-    <div class="detail-contact">
-      <div class="contact-text">
-        <h2>원하는 디자인으로 만들어 보세요.</h2>
-        <p>
-          색상, 글꼴, 기념일 등 원하는 내용을 알려주시면
-          나만의 디자인으로 제작해 드립니다.
-        </p>
+
+      <!-- 디자인 설명 -->
+      <div class="description">
+        <Content />
       </div>
 
-      <a href={`${base}/#contact`} class="detail-contact-btn">
-        맞춤 제작 문의하기 →
-      </a>
     </div>
+
+    <!-- 맞춤 제작 문의: 맞춤 제작 가능한 작업물만 표시 -->
+    {project.customizable && (
+      <section class="detail-contact">
+        <div class="contact-text">
+          <h2>원하는 디자인으로 만들어 보세요.</h2>
+          <p>
+            색상, 글꼴, 기념일 등 원하는 내용을 알려주시면
+            나만의 디자인으로 제작해 드립니다.
+          </p>
+        </div>
+
+        <a href={`${base}/#contact`} class="detail-contact-btn">
+          맞춤 제작 문의하기
+          <span aria-hidden="true">→</span>
+        </a>
+      </section>
+    )}
+
     <div class="description">
         <Content />
       </div>
@@ -197,6 +213,115 @@ const galleryImages = [
   .detail-contact-btn:hover {
     background: var(--text);
     color: var(--bg);
+  }
+
+    /* 상세페이지 2단 구성 */
+    .detail-body {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    align-items: start;
+  }
+
+  /* 제작 항목 */
+  .deliverables ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* 디자인 설명 */
+  .description {
+    min-width: 0;
+  }
+
+  .description p {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-sub);
+    margin-bottom: 1rem;
+  }
+
+  /* 맞춤 제작 문의 */
+  .detail-contact {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 3rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  .contact-text {
+    min-width: 0;
+  }
+
+  .contact-text h2 {
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.75rem;
+  }
+
+  .contact-text p {
+    color: var(--text-sub);
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .detail-contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+
+    padding: 0.9rem 1.2rem;
+    border: 1px solid var(--border);
+
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .detail-contact-btn:hover {
+    background: var(--text-main);
+    color: var(--bg);
+  }
+
+  /* 모바일 */
+  @media (max-width: 768px) {
+    .detail-body {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .detail-contact {
+      margin-top: 2rem;
+      padding: 2rem 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+
+    .detail-contact-btn {
+      width: 100%;
+      justify-content: center;
+      box-sizing: border-box;
+    }
   }
 
   @media (max-width: 768px) {
