@@ -1,0 +1,42 @@
+# 수정시 Netlify에서 publish deploy를 해야함
+
+backend:
+  name: github
+  repo: guyrl9271-coder/studio-portfolio
+  branch: main
+  base_url: https://api.netlify.com
+  site_domain: studio-portfolio-hdgr.netlify.app
+
+locale: 'ko'
+
+# 업로드된 이미지가 저장될 폴더와 사이트에서 불러올 경로
+media_folder: "public/images/work"
+public_folder: "/studio-portfolio/images/work"
+
+collections:
+  - name: "work"
+    label: "작업물 (Work)"
+    label_singular: "작업물"
+    folder: "src/content/work"
+    create: true
+    slug: "{{year}}-{{slug}}"
+    fields:
+      - { label: "프로젝트 제목", name: "title", widget: "string" }
+      - { label: "분류", name: "category", widget: "select", options: ["로고 · 브랜딩", "포스터 · 그래픽", "앱 기획 · 개발", "일러스트"] }
+      - { label: "작업 연도", name: "year", widget: "string", default: "2026" }
+      - { label: "작업 성격", name: "nature", widget: "select", options: ["외주 작업", "개인 작업", "콘셉트"], default: "외주 작업" }
+      - { label: "대표 이미지", name: "image", widget: "image", required: false }
+      - { label: "이미지 설명 (대체 텍스트)", name: "imageAlt", widget: "string", default: "작업물 대표 이미지" }
+      - label: "상세 갤러리 이미지 (여러 장)"
+        name: "images"
+        widget: "list"
+        required: false
+        label_singular: "이미지"
+        summary: "{{fields.alt}}"
+        fields:
+          - { label: "이미지", name: "src", widget: "image" }
+          - { label: "대체텍스트 (alt)", name: "alt", widget: "string", required: false }
+      - { label: "한 줄 요약", name: "summary", widget: "string" }
+      - { label: "제공 항목 (예: 로고, 컬러 가이드)", name: "deliverables", widget: "list", default: ["디자인"] }
+      - { label: "상세 설명", name: "body", widget: "markdown" }
+      - { label: "작성일 (정렬용)", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
