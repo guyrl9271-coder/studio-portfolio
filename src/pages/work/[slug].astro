@@ -483,83 +483,101 @@ const galleryImages = [
     }
 
     /* 결제 및 증빙 안내 */
-    .payment-info {
-      padding: clamp(4rem, 8vw, 7rem) 0;
-      border-top: 1px solid var(--border);
+  .payment-info {
+    padding: clamp(4rem, 8vw, 7rem) 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .payment-info-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    column-gap: 5rem;
+    row-gap: 2rem;
+  }
+
+  .payment-info-heading .mono {
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  .payment-info-heading h2 {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    letter-spacing: -0.04em;
+    margin: 1rem 0;
+  }
+
+  .payment-info-heading p {
+    color: var(--text-sub);
+    line-height: 1.8;
+  }
+
+  .payment-info-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .payment-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .payment-number {
+    color: var(--accent);
+    font-size: 0.8rem;
+    padding-top: 0.25rem;
+  }
+
+  .payment-info-item h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.4rem;
+  }
+
+  .payment-info-item p {
+    color: var(--text-sub);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .payment-notice {
+    grid-column: 2;
+    color: var(--text-sub);
+    font-size: 0.8rem;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* 모바일 */
+  @media (max-width: 768px) {
+    .detail-body {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .detail-contact {
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: 2rem;
+      padding: 2rem 0;
+      gap: 1.5rem;
+    }
+
+    .detail-contact-btn {
+      width: 100%;
+      box-sizing: border-box;
     }
 
     .payment-info-inner {
-      display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      column-gap: 5rem;
-      row-gap: 2rem;
-    }
-
-    .payment-info-heading .mono {
-      font-size: 0.75rem;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-    }
-
-    .payment-info-heading h2 {
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
-      letter-spacing: -0.04em;
-      margin: 1rem 0;
-    }
-
-    .payment-info-heading p {
-      color: var(--text-sub);
-      line-height: 1.8;
-    }
-
-    .payment-info-list {
-      border-top: 1px solid var(--border);
-    }
-
-    .payment-info-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 1.5rem;
-      padding: 1.4rem 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .payment-number {
-      color: var(--accent);
-      font-size: 0.8rem;
-      padding-top: 0.25rem;
-    }
-
-    .payment-info-item h3 {
-      font-size: 1rem;
-      font-weight: 600;
-      margin: 0 0 0.4rem;
-    }
-
-    .payment-info-item p {
-      color: var(--text-sub);
-      font-size: 0.9rem;
-      line-height: 1.6;
-      margin: 0;
+      grid-template-columns: 1fr;
+      gap: 2rem;
     }
 
     .payment-notice {
-      grid-column: 2;
-      color: var(--text-sub);
-      font-size: 0.8rem;
-      line-height: 1.7;
-      margin: 0;
-    }
-
-    @media (max-width: 768px) {
-      .payment-info-inner {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-
-      .payment-notice {
-        grid-column: 1;
-      }
+      grid-column: 1;
     }
   }
 </style>
