@@ -103,6 +103,58 @@ const galleryImages = [
       </div>
     </div>  
 
+
+<section class="payment-info">
+  <div class="payment-info-inner">
+    <div class="payment-info-heading">
+      <span class="mono">PAYMENT & RECEIPT</span>
+      <h2>결제 및 증빙 안내</h2>
+      <p>
+        개인 고객부터 사업자 고객까지<br />
+        필요한 증빙 발행을 안내해 드립니다.
+      </p>
+    </div>
+
+    <div class="payment-info-list">
+      <div class="payment-info-item">
+        <span class="payment-number mono">01</span>
+        <div>
+          <h3>계좌이체</h3>
+          <p>주문 확정 후 안내된 계좌로 결제</p>
+        </div>
+      </div>
+
+      <div class="payment-info-item">
+        <span class="payment-number mono">02</span>
+        <div>
+          <h3>세금계산서</h3>
+          <p>사업자 고객 세금계산서 발행 가능</p>
+        </div>
+      </div>
+
+      <div class="payment-info-item">
+        <span class="payment-number mono">03</span>
+        <div>
+          <h3>현금영수증</h3>
+          <p>현금영수증 발행 가능</p>
+        </div>
+      </div>
+
+      <div class="payment-info-item">
+        <span class="payment-number mono">04</span>
+        <div>
+          <h3>카드 결제</h3>
+          <p>현재 카드 결제는 지원하지 않습니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="payment-notice">
+      ※ 세금계산서 및 현금영수증이 필요한 경우 주문 시 미리 말씀해 주세요.
+    </p>
+  </div>
+</section>
+
     <!-- 맞춤 제작 문의 -->
     {project.customizable === true && (
       <section class="detail-contact">
@@ -428,6 +480,86 @@ const galleryImages = [
     .detail-contact-btn {
       width: 100%;
       box-sizing: border-box;
+    }
+
+    /* 결제 및 증빙 안내 */
+    .payment-info {
+      padding: clamp(4rem, 8vw, 7rem) 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .payment-info-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      column-gap: 5rem;
+      row-gap: 2rem;
+    }
+
+    .payment-info-heading .mono {
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+    }
+
+    .payment-info-heading h2 {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      letter-spacing: -0.04em;
+      margin: 1rem 0;
+    }
+
+    .payment-info-heading p {
+      color: var(--text-sub);
+      line-height: 1.8;
+    }
+
+    .payment-info-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .payment-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: 1.4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .payment-number {
+      color: var(--accent);
+      font-size: 0.8rem;
+      padding-top: 0.25rem;
+    }
+
+    .payment-info-item h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 0.4rem;
+    }
+
+    .payment-info-item p {
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .payment-notice {
+      grid-column: 2;
+      color: var(--text-sub);
+      font-size: 0.8rem;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    @media (max-width: 768px) {
+      .payment-info-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .payment-notice {
+        grid-column: 1;
+      }
     }
   }
 </style>
